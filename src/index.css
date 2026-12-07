@@ -1,9 +1,25 @@
 @import "tailwindcss";
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
   body {
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
   }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @keyframes heroFadeUp {
@@ -116,5 +132,33 @@
 
 .animate-marquee-rtl:hover {
   animation-play-state: paused;
+}
+
+@media (max-width: 639px) {
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-float-reverse {
+    animation: none;
+  }
+
+  .animate-marquee-rtl {
+    animation-duration: 20s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-fade-1,
+  .animate-hero-fade-2,
+  .animate-hero-fade-3,
+  .animate-hero-fade-4,
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-float-reverse,
+  .animate-text-shimmer,
+  .animate-bar-grow,
+  .animate-marquee-rtl {
+    animation: none !important;
+    opacity: 1 !important;
+  }
 }
 

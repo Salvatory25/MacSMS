@@ -222,9 +222,9 @@ export const AppShell: React.FC<AppShellProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row overflow-x-hidden">
       {/* Toast Notifications Stack */}
-      <div className="fixed bottom-4 right-4 z-50 space-y-2 max-w-sm w-full pointer-events-none">
+      <div className="fixed bottom-3 left-3 right-3 sm:left-auto sm:bottom-4 sm:right-4 z-50 space-y-2 sm:max-w-sm sm:w-full pointer-events-none">
         {toasts.map((toast) => (
           <div
             key={toast.id}
@@ -259,6 +259,14 @@ export const AppShell: React.FC<AppShellProps> = ({
           </div>
         ))}
       </div>
+
+      {/* Mobile Sidebar Backdrop */}
+      {sidebarOpen && (
+        <div
+          onClick={() => setSidebarOpen(false)}
+          className="fixed inset-0 bg-slate-950/50 backdrop-blur-2xs z-30 lg:hidden"
+        />
+      )}
 
       {/* Deep Navy Enterprise Sidebar */}
       <aside
@@ -366,7 +374,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Enterprise Navigation Bar */}
-        <header className="bg-white border-b border-slate-200 px-4 lg:px-6 py-3 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30">
+        <header className="bg-white border-b border-slate-200 px-3 sm:px-4 lg:px-6 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3 sticky top-0 z-30">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -427,7 +435,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                     onNavigate('dashboard');
                   }
                 }}
-                className="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-slate-50 text-slate-900"
+                className="border border-slate-300 rounded-lg px-2 sm:px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold bg-slate-50 text-slate-900 max-w-[165px] sm:max-w-xs truncate"
               >
                 {db.users.map((u) => {
                   const tName = u.tenant_id
@@ -481,7 +489,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-xl border border-slate-200 p-4 z-50 text-xs">
+                <div className="absolute right-0 mt-2 w-[calc(100vw-1.5rem)] max-w-80 bg-white rounded-xl shadow-xl border border-slate-200 p-3.5 sm:p-4 z-50 text-xs">
                   <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
                     <span className="font-bold text-slate-900">Notifications</span>
                     <button
@@ -517,7 +525,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         </header>
 
         {/* Page Body */}
-        <main className="flex-1 p-4 lg:p-6 overflow-y-auto">{children}</main>
+        <main className="flex-1 p-3 sm:p-4 lg:p-6 overflow-y-auto overflow-x-hidden">{children}</main>
       </div>
 
       {/* New Organization Tenant Onboarding Modal (Section 15 End-to-End Acceptance Criteria #1-3) */}
